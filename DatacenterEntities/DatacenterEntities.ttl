@@ -1,0 +1,11 @@
+@prefix dc:   <http://com.nokia.core/ontology/dc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dc:Rack a owl:Class ; rdfs:label "Rack" .
+dc:Server a owl:Class ; rdfs:label "Server" .
+dc:Storage a owl:Class ; rdfs:label "Storage" .
+dc:L2Switch a owl:Class ; rdfs:label "L2 Switch" .
+dc:Router a owl:Class ; rdfs:label "Router" .
+dc:PhysicalInterface a owl:Class ; rdfs:label "Physical Interface" .
+dc:LogicalInterface  a owl:Class ; rdfs:label "Logical Interface" .

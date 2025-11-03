@@ -1,0 +1,23 @@
+@prefix tele: <http://com.nokia.core/ontology/tele#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+tele:Telemetry a owl:Class ; rdfs:label "Telemetry" .
+tele:Metric    a owl:Class ; rdfs:subClassOf tele:Telemetry ; rdfs:label "Metric" .
+tele:KPI       a owl:Class ; rdfs:subClassOf tele:Telemetry ; rdfs:label "KPI" .
+tele:Alarm     a owl:Class ; rdfs:subClassOf tele:Telemetry ; rdfs:label "Alarm" .
+tele:Log       a owl:Class ; rdfs:subClassOf tele:Telemetry ; rdfs:label "Log" .
+
+tele:emittedBy a owl:ObjectProperty ;
+  rdfs:domain tele:Telemetry ; rdfs:range core:NetworkFunction ; rdfs:label "emittedBy" .
+
+tele:timestamp a owl:DatatypeProperty ;
+  rdfs:domain tele:Telemetry ; rdfs:range xsd:dateTime ; rdfs:label "timestamp" .
+
+tele:value a owl:DatatypeProperty ;
+  rdfs:domain tele:Metric ; rdfs:range xsd:decimal ; rdfs:label "value" .
+
+tele:severity a owl:DatatypeProperty ;
+  rdfs:domain tele:Alarm ; rdfs:range xsd:string ; rdfs:label "severity" .

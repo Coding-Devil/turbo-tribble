@@ -1,0 +1,19 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix no:   <http://com.nokia.core/ontology/> .
+@prefix geo:  <http://com.nokia.core/ontology/geo#> .
+@prefix dc:   <http://com.nokia.core/ontology/dc#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix k8s:  <http://com.nokia.core/ontology/k8s#> .
+@prefix tele: <http://com.nokia.core/ontology/tele#> .
+@prefix cfg:  <http://com.nokia.core/ontology/cfg#> .
+@prefix sw:   <http://com.nokia.core/ontology/sw#> .
+@prefix dim:  <http://com.nokia.core/ontology/dim#> .
+
+<http://com.nokia.core/ontology/>
+  a owl:Ontology ;
+  rdfs:label "Network Ontology" ;
+  owl:versionInfo "0.1.0" .

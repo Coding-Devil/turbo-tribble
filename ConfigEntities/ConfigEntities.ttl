@@ -1,0 +1,14 @@
+@prefix cfg:  <http://com.nokia.core/ontology/cfg#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+cfg:CfgParam a owl:Class ; rdfs:label "Configuration Parameter" .
+cfg:hasType  a owl:DatatypeProperty ; rdfs:domain cfg:CfgParam ; rdfs:range xsd:string ; rdfs:label "hasType" .
+cfg:yangType a owl:DatatypeProperty ; rdfs:domain cfg:CfgParam ; rdfs:range xsd:string ; rdfs:label "yangType" .
+cfg:hasValue a owl:DatatypeProperty ; rdfs:domain cfg:CfgParam ; rdfs:range xsd:string ; rdfs:label "hasValue" .
+
+
+cfg:hasConfig a owl:ObjectProperty ;
+  rdfs:domain core:NetworkFunction ; rdfs:range cfg:CfgParam ; rdfs:label "hasConfig" .

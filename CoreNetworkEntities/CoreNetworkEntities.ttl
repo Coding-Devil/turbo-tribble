@@ -1,0 +1,15 @@
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix k8s:  <http://com.nokia.core/ontology/k8s#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+core:NetworkFunction a owl:Class ; rdfs:label "Network Function" .
+core:CoreNF a owl:Class ; rdfs:subClassOf core:NetworkFunction ; rdfs:label "5G Core NF" .
+core:AMF a owl:Class ; rdfs:subClassOf core:CoreNF ; rdfs:label "AMF" .
+core:SMF a owl:Class ; rdfs:subClassOf core:CoreNF ; rdfs:label "SMF" .
+core:NRF a owl:Class ; rdfs:subClassOf core:CoreNF ; rdfs:label "NRF" .
+core:UDM a owl:Class ; rdfs:subClassOf core:CoreNF ; rdfs:label "UDM" .
+core:UDR a owl:Class ; rdfs:subClassOf core:CoreNF ; rdfs:label "UDR" .
+
+core:runsOn a owl:ObjectProperty ;
+  rdfs:domain core:NetworkFunction ; rdfs:range k8s:Cluster ; rdfs:label "runsOn" .

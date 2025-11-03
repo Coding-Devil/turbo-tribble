@@ -1,0 +1,23 @@
+@prefix k8s:  <http://com.nokia.core/ontology/k8s#> .
+@prefix geo:  <http://com.nokia.core/ontology/geo#> .
+@prefix dc:   <http://com.nokia.core/ontology/dc#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+k8s:Cluster   a owl:Class ; rdfs:label "Kubernetes Cluster" .
+k8s:Node      a owl:Class ; rdfs:label "Node" .
+k8s:Pod       a owl:Class ; rdfs:label "Pod" .
+k8s:Container a owl:Class ; rdfs:label "Container" .
+k8s:Operator  a owl:Class ; rdfs:label "Operator" .
+
+k8s:locatedIn a owl:ObjectProperty ;
+  rdfs:domain k8s:Cluster ;
+  rdfs:range [ a owl:Class ;
+               owl:unionOf ( geo:Site geo:DataCenter ) ] ;
+  rdfs:label "located in" ;
+  rdfs:comment "Links a Kubernetes cluster to its physical location. Can be a Site or DataCenter for more precision." .
+
+k8s:hostedOnServer a owl:ObjectProperty ;
+  rdfs:domain k8s:Node ;
+  rdfs:range  dc:Server ;
+  rdfs:label "hostedOnServer" .

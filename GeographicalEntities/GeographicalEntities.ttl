@@ -1,0 +1,104 @@
+@prefix geo:  <http://com.nokia.core/ontology/geo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#    Classes
+#################################################################
+
+###  GeoEntity - Base class for all geographical entities
+geo:GeoEntity a owl:Class ;
+  rdfs:label "Geographical Entity" ;
+  rdfs:comment "GeoEntity is a super class modeling any geographical container or representation hosting Telecom network assets. It has a name and Geo coordinates (GeoJSON) representing its contour (specified as a polygon) & location." .
+
+
+###  Country
+geo:Country a owl:Class ;
+  rdfs:subClassOf geo:GeoEntity ;
+  rdfs:label "Country" ;
+  rdfs:comment "Represents a Country as per the political boundary and functional map. The GeoJSON for countries along with country name (as per ISO 3166) comes from https://datahub.io/core/geo-countries which in turn maintains the geographical boundaries of the country from Natural Earth (https://www.naturalearthdata.com/)." .
+
+
+###  Region
+geo:Region a owl:Class ;
+  rdfs:subClassOf geo:GeoEntity ;
+  rdfs:label "Region" ;
+  rdfs:comment "A Region is a physical container that can conveniently represent one or more Sites. Examples: states, provinces, or operational regions." .
+
+
+###  Site
+geo:Site a owl:Class ;
+  rdfs:subClassOf geo:GeoEntity ;
+  rdfs:label "Site" ;
+  rdfs:comment "A Site is a physical container which can conveniently hold one or more Data centers. Examples: campus locations, facilities." .
+
+
+###  DataCenter
+geo:DataCenter a owl:Class ;
+  rdfs:subClassOf geo:GeoEntity ;
+  rdfs:label "Data Center" ;
+  rdfs:comment "A DataCenter represents a physical area which directly hosts the Telecom assets like Racks, servers, Network switches etc." .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  hasRegion - Country contains Regions
+geo:hasRegion a owl:ObjectProperty ,
+                owl:InverseFunctionalProperty ,
+                owl:AsymmetricProperty ,
+                owl:IrreflexiveProperty ;
+  rdfs:domain geo:Country ;
+  rdfs:range geo:Region ;
+  rdfs:label "has Region" ;
+  rdfs:comment "hasRegion property relates a Country to a Region. There can be many Regions in a Country where Telecom assets can be hosted." .
+
+
+###  hasSite - Region or Country contains Sites
+geo:hasSite a owl:ObjectProperty ,
+              owl:InverseFunctionalProperty ,
+              owl:AsymmetricProperty ,
+              owl:IrreflexiveProperty ;
+  rdfs:domain [ a owl:Class ;
+                owl:unionOf ( geo:Country geo:Region ) ] ;
+  rdfs:range geo:Site ;
+  rdfs:label "has Site" ;
+  rdfs:comment "hasSite relates a Region to a Site. There can be many Sites in a region. If a Telecom operator decides to skip the 'Region' in their modeling and wants to relate the Site directly to the Country, it is feasible with the same property." .
+
+
+###  hasDataCenter - Site contains DataCenters
+geo:hasDataCenter a owl:ObjectProperty ,
+                    owl:InverseFunctionalProperty ,
+                    owl:AsymmetricProperty ,
+                    owl:IrreflexiveProperty ;
+  rdfs:domain geo:Site ;
+  rdfs:range geo:DataCenter ;
+  rdfs:label "has Data Center" ;
+  rdfs:comment "hasDataCenter property relates a Site to a Data center. One site can have many DataCenters but one DataCenter can relate to only one Site." .
+
+
+#################################################################
+#    Data Properties
+#################################################################
+
+###  hasGeoDetails - Store GeoJSON information
+geo:hasGeoDetails a owl:DatatypeProperty ,
+                    owl:FunctionalProperty ;
+  rdfs:domain geo:GeoEntity ;
+  rdfs:range xsd:string ;
+  rdfs:label "has Geo Details" ;
+  rdfs:comment "hasGeoDetails data property relates to the geographical details of the Geographical entity. If the entity represents a country or region or site or data center, the GeoJSON can contain the boundary (polygon), LAT/LONG (exact location) and other features as applicable." .
+
+
+#################################################################
+#    General Axioms
+#################################################################
+
+###  All geographical entity types are mutually disjoint
+[] a owl:AllDisjointClasses ;
+  owl:members ( geo:Country
+                geo:Region
+                geo:Site
+                geo:DataCenter ) .

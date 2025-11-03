@@ -1,0 +1,24 @@
+@prefix sw:   <http://com.nokia.core/ontology/sw#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+sw:MicroService a owl:Class ; rdfs:label "Microservice" .
+sw:Component    a owl:Class ; rdfs:label "Component" .
+sw:ApiEndpoint  a owl:Class ; rdfs:label "API Endpoint" .
+sw:Protocol     a owl:Class ; rdfs:label "Protocol" .
+
+sw:implements a owl:ObjectProperty ;
+  rdfs:domain core:NetworkFunction ; rdfs:range sw:MicroService ; rdfs:label "implements" .
+
+
+sw:Interface a owl:Class ; rdfs:label "3GPP/SBI Interface" .
+sw:usesInterface a owl:ObjectProperty ;
+  rdfs:domain core:NetworkFunction ; rdfs:range sw:Interface ;
+  rdfs:label "usesInterface" .
+
+# Named interface individuals
+sw:N1  a sw:Interface ; rdfs:label "N1" .
+sw:N2  a sw:Interface ; rdfs:label "N2" .
+sw:Nnrf a sw:Interface ; rdfs:label "Nnrf" .
+sw:Nsmf a sw:Interface ; rdfs:label "Nsmf" .

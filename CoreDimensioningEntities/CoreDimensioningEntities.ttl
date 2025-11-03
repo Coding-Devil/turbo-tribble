@@ -1,0 +1,16 @@
+@prefix dim:  <http://com.nokia.core/ontology/dim#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+dim:Dimension a owl:Class ; rdfs:label "Dimension" .
+dim:CpuDimension a owl:Class ; rdfs:subClassOf dim:Dimension ; rdfs:label "CPU Dimension" .
+dim:MemDimension a owl:Class ; rdfs:subClassOf dim:Dimension ; rdfs:label "Memory Dimension" .
+dim:StorageDimension a owl:Class ; rdfs:subClassOf dim:Dimension ; rdfs:label "Storage Dimension" .
+
+dim:hasDimension a owl:ObjectProperty ;
+  rdfs:domain core:NetworkFunction ; rdfs:range dim:Dimension ; rdfs:label "hasDimension" .
+
+dim:value a owl:DatatypeProperty ; rdfs:domain dim:Dimension ; rdfs:range xsd:decimal ; rdfs:label "value" .
+dim:unit  a owl:DatatypeProperty ; rdfs:domain dim:Dimension ; rdfs:range xsd:string ; rdfs:label "unit" .

@@ -1,0 +1,51 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix geo:  <http://com.nokia.core/ontology/geo#> .
+@prefix k8s:  <http://com.nokia.core/ontology/k8s#> .
+@prefix core: <http://com.nokia.core/ontology/core#> .
+@prefix tele: <http://com.nokia.core/ontology/tele#> .
+@prefix dim:  <http://com.nokia.core/ontology/dim#> .
+@prefix cfg:  <http://com.nokia.core/ontology/cfg#> .
+
+# Every NF must run on at least one Cluster
+core:NFDeploymentShape a sh:NodeShape ;
+  sh:targetClass core:NetworkFunction ;
+  sh:property [
+    sh:path core:runsOn ;
+    sh:minCount 1 ;
+    sh:class k8s:Cluster
+  ] .
+
+# Every CfgParam must declare a type
+cfg:CfgParamShape a sh:NodeShape ;
+  sh:targetClass cfg:CfgParam ;
+  sh:property [
+    sh:path cfg:hasType ;
+    sh:minCount 1
+  ] .
+
+
+# Cluster must be located at a Site
+k8s:ClusterLocationShape a sh:NodeShape ;
+  sh:targetClass k8s:Cluster ;
+  sh:property [
+    sh:path k8s:locatedIn ;
+    sh:minCount 1 ;
+    sh:class geo:Site
+  ] .
+
+# Telemetry must name its source NF
+tele:TelemetrySourceShape a sh:NodeShape ;
+  sh:targetClass tele:Telemetry ;
+  sh:property [
+    sh:path tele:emittedBy ;
+    sh:minCount 1 ;
+    sh:class core:NetworkFunction
+  ] .
+
+# Optional: Every NF should have at least one dimension (tune minCount as needed)
+core:NFDimensionShape a sh:NodeShape ;
+  sh:targetClass core:NetworkFunction ;
+  sh:property [
+    sh:path dim:hasDimension ;
+    sh:minCount 1
+  ] .
